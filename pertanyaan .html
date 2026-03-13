@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kamu Sayang Aku Gak? 💕</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #fecfef 100%);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .container {
+            background: white;
+            padding: 40px;
+            border-radius: 25px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            text-align: center;
+            max-width: 400px;
+            animation: bounceIn 1s ease-out;
+        }
+
+        @keyframes bounceIn {
+            0% { transform: scale(0.3); opacity: 0; }
+            50% { transform: scale(1.05); }
+            70% { transform: scale(0.9); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        h1 {
+            font-size: 28px;
+            color: #ff6b9d;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+
+        .question {
+            font-size: 24px;
+            color: #333;
+            margin-bottom: 40px;
+            line-height: 1.4;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 15px 30px;
+            font-size: 20px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            min-width: 120px;
+        }
+
+        .btn-yes {
+            background: linear-gradient(45deg, #ff6b9d, #ff8fab);
+            color: white;
+            box-shadow: 0 10px 25px rgba(255, 107, 157, 0.4);
+        }
+
+        .btn-yes:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(255, 107, 157, 0.6);
+        }
+
+        .btn-no {
+            background: linear-gradient(45deg, #bdc3c7, #95a5a6);
+            color: white;
+            box-shadow: 0 10px 25px rgba(189, 195, 199, 0.4);
+        }
+
+        .btn-no:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(189, 195, 199, 0.6);
+        }
+
+        .response {
+            margin-top: 30px;
+            font-size: 18px;
+            min-height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .sticker {
+            font-size: 60px;
+            margin: 0 10px;
+            animation: bounce 0.6s infinite alternate;
+        }
+
+        @keyframes bounce {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-10px); }
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        .hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 20px;
+            color: #ff6b9d;
+            animation: float 3s ease-out forwards;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="hearts" id="hearts"></div>
+    
+    <div class="container">
+        <h1>💖 Cinta Tester 💖</h1>
+        <div class="question">Kamu sayang aku gak? 🥺</div>
+        
+        <div class="buttons">
+            <button class="btn btn-yes" onclick="jawab('Ya')">YA 💕</button>
+            <button class="btn btn-no" onclick="jawab('Gak')">GAK 😭</button>
+        </div>
+        
+        <div class="response" id="response"></div>
+    </div>
+
+    <script>
+        function jawab(jawaban) {
+            const response = document.getElementById('response');
+            const buttons = document.querySelector('.buttons');
+            const question = document.querySelector('.question');
+            
+            // Sembunyikan tombol dan pertanyaan
+            buttons.classList.add('hidden');
+            question.classList.add('hidden');
+            
+            // Tampilkan response
+            if (jawaban === 'Ya') {
+                response.innerHTML = 'YAYYY! Aku juga sayang kamu banget! 😍 <div class="sticker">💖✨💕</div>';
+                createHearts(20);
+                kirimNotif('YAY! Dia bilang YA sayang aku! 💕');
+            } else {
+                response.innerHTML = 'Jangan bohong dong... coba lagi yuk 🥺 <div class="sticker">😢💔</div>';
+                kirimNotif('Dia bilang GAK... sabar ya 😭');
+            }
+        }
+
+        function createHearts(jumlah) {
+            const heartsContainer = document.getElementById('hearts');
+            for (let i = 0; i < jumlah; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.className = 'heart';
+                    heart.innerHTML = ['💖', '💕', '💗', '✨'][Math.floor(Math.random() * 4)];
+                    heart.style.left = Math.random() * 100 + '%';
+                    heart.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                    heartsContainer.appendChild(heart);
+                    
+                    setTimeout(() => heart.remove(), 4000);
+                }, i * 100);
+            }
+        }
+
+        function kirimNotif(pesan) {
+            // Notifikasi browser
+            if (Notification.permission === 'granted') {
+                new Notification('Hasil Love Test! 💕', {
+                    body: pesan,
+                    icon: 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTAwIiBoZWlnaHQ9IjEwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48Y2lyY2xlIGN4PSI1MCIgY3k9IjMwIiByPSIyMCIgZmlsbD0iI2ZmNmI5ZCIvPjxjaXJjbGUgY3g9IjMwIiBjeT0iNTAiIHI9IjE1IiBmaWxsPSIjZmY2YjlkIi8+PGNpcmNsZSBjeD0iNzAiIGN5PSI1MCIgcj0iMTUiIGZpbGw9IiNmZjZiOWQiLz48cGF0aCBkPSJNMzAgNzBjMjAgMTAgMzAgMTAgMzAgLTUwIiBzdHJva2U9IiNmZjZiOWQiIHN0cm9rZS13aWR0aD0iMyIgZmlsbD0ibm9uZSIvPjwvc3ZnPg=='
+                });
+            }
+            
+            // Kirim ke email kamu (ganti dengan email kamu)
+            fetch('https://formsubmit.co/manuelfelixwong7777@gmail.com', {
+                method: 'POST',
+                headers: { 
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json'
+                },
+                body: JSON.stringify({
+                    'Hasil Jawaban': pesan,
+                    'Waktu': new Date().toLocaleString('id-ID'),
+                    '_captcha': 'false'
+                })
+            }).then(() => {
+                console.log('Notif terkirim!');
+            });
+            
+            // Alert sederhana
+            setTimeout(() => {
+                alert(pesan + '\n\nNotifikasi sudah terkirim! 📱💕');
+            }, 1000);
+        }
+
+        // Minta izin notifikasi
+        if (Notification.permission === 'default') {
+            Notification.requestPermission();
+        }
+    </script>
+</body>
+</html>
